@@ -1,0 +1,172 @@
+[gd_scene load_steps=9 format=3 uid="uid://crh5kt5audnrp"]
+
+[ext_resource type="PackedScene" uid="uid://dytjcscx7dbf2" path="res://Player.tscn" id="1_1"]
+[ext_resource type="PackedScene" path="res://Ball.tscn" id="2_1"]
+[ext_resource type="PackedScene" path="res://Goal.tscn" id="3_1"]
+[ext_resource type="Script" uid="uid://bonuu7n8hec87" path="res://Main.gd" id="4_1"]
+[ext_resource type="AudioStream" path="res://sounds/goal.mp3" id="5_goal"]
+[ext_resource type="AudioStream" path="res://sounds/start.mp3" id="6_start"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1280, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(50, 720)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("4_1")
+
+[node name="ResetTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="CountdownTimer" type="Timer" parent="."]
+
+[node name="GoalSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_goal")
+
+[node name="StartSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_start")
+
+[node name="WinSound" type="AudioStreamPlayer" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(640, 695)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Sprite" type="ColorRect" parent="Ground"]
+offset_left = -640.0
+offset_top = -25.0
+offset_right = 640.0
+offset_bottom = 25.0
+color = Color(0.2, 0.7, 0.2, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-25, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Sprite" type="ColorRect" parent="LeftWall"]
+offset_left = -25.0
+offset_top = -360.0
+offset_right = 25.0
+offset_bottom = 360.0
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(1305, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Sprite" type="ColorRect" parent="RightWall"]
+offset_left = -25.0
+offset_top = -360.0
+offset_right = 25.0
+offset_bottom = 360.0
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="TopWall" type="StaticBody2D" parent="."]
+position = Vector2(640, -25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Sprite" type="ColorRect" parent="TopWall"]
+offset_left = -640.0
+offset_top = -25.0
+offset_right = 640.0
+offset_bottom = 25.0
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="Player1" parent="." instance=ExtResource("1_1")]
+position = Vector2(200, 600)
+player_color = Color(0.2, 0.5, 1, 1)
+
+[node name="Player2" parent="." instance=ExtResource("1_1")]
+position = Vector2(1080, 600)
+player_number = 2
+player_color = Color(1, 0.1, 0.1, 1)
+
+[node name="Ball" parent="." instance=ExtResource("2_1")]
+position = Vector2(640, 200)
+gravity_scale = 1.0
+
+[node name="Goal1" parent="." instance=ExtResource("3_1")]
+position = Vector2(30, 580)
+
+[node name="Goal2" parent="." instance=ExtResource("3_1")]
+position = Vector2(1250, 580)
+player_id = 2
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 32
+text = "Player 1: 0  -  Player 2: 0"
+
+[node name="GameOverLabel" type="Label" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -50.0
+offset_right = 200.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Player 1 Wins!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Press R to Restart"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CountdownLabel" type="Label" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -75.0
+offset_right = 100.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 120
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="ResetTimer" to="." method="_on_reset_timer_timeout"]
+[connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]
+[connection signal="goal_scored" from="Goal1" to="." method="_on_goal_scored"]
+[connection signal="goal_scored" from="Goal2" to="." method="_on_goal_scored"]

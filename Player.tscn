@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://dytjcscx7dbf2"]
+
+[ext_resource type="Script" path="res://Player.gd" id="1_1"]
+[ext_resource type="AudioStream" path="res://sounds/dum.mp3" id="2_kick"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(40, 60)
+
+[sub_resource type="Gradient" id="Gradient_head"]
+offsets = PackedFloat32Array(0.68, 0.7)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_head"]
+gradient = SubResource("Gradient_head")
+width = 40
+height = 40
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Body" type="ColorRect" parent="Visuals"]
+offset_left = -15.0
+offset_top = -10.0
+offset_right = 15.0
+offset_bottom = 30.0
+
+[node name="Head" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -20)
+texture = SubResource("GradientTexture2D_head")
+
+[node name="KickSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_kick")
+
+
