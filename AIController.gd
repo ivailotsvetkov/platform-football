@@ -42,15 +42,12 @@ func make_decision():
 	
 	# Determine game state
 	var ball_heading_to_own_goal = false
-	var ball_heading_to_target_goal = false
 	
 	if ball_velocity.length() > 50:
 		var direction_to_own_goal = (own_goal_pos - ball_pos).normalized()
-		var direction_to_target_goal = (goal_pos - ball_pos).normalized()
 		var ball_direction = ball_velocity.normalized()
 		
 		ball_heading_to_own_goal = direction_to_own_goal.dot(ball_direction) > 0.6
-		ball_heading_to_target_goal = direction_to_target_goal.dot(ball_direction) > 0.4
 	
 	# Strategic decision making
 	var ball_distance_to_own_goal = ball_pos.distance_to(own_goal_pos)
