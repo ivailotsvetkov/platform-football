@@ -1,6 +1,6 @@
 # ⚽ Platform Football - The Most Ridiculous Soccer Game Ever! 🏃‍♂️
 
-Welcome to **Platform Football**, where gravity is a suggestion, heads are MASSIVE, and scoring goals is all that matters! 
+Welcome to **Platform Football**, where gravity is a suggestion, heads are MASSIVE, and scoring goals is all that matters!
 
 ## 🎮 What Is This Madness?
 
@@ -19,18 +19,22 @@ Ever wondered what would happen if soccer met platformer physics? Wonder no more
 ## 🕹️ How to Play
 
 ### Main Menu
+
 Choose your destiny:
+
 - **2 Players** - Grab a friend and settle who's the real champion
 - **VS AI** - Face the silicon menace alone
 
 ### Controls
 
 **Player 1 (Blue Blob on the Left)**
+
 - `W` - Jump like you mean it
 - `A` - Move left
 - `D` - Move right
 
-**Player 2 (Red Blob on the Right)** *(or The AI Overlord)*
+**Player 2 (Red Blob on the Right)** _(or The AI Overlord)_
+
 - `↑` - Jump into glory
 - `←` - Move left
 - `→` - Move right
@@ -54,6 +58,7 @@ Choose your destiny:
 ## 🏗️ Tech Stack (For the Nerds)
 
 Built with **Godot 4.5** and pure determination:
+
 - GDScript for all the game logic
 - Physics2D for the chaotic ball physics
 - AudioStreamPlayer for those sweet, sweet sound effects
@@ -93,10 +98,10 @@ platform-football/
 
 ## 🎉 Have Fun!
 
-Remember: It's not about winning or losing... it's about the friends you body-slam along the way! 
+Remember: It's not about winning or losing... it's about the friends you body-slam along the way!
 
 Now get out there and **SCORE SOME GOALS!** ⚽🔥
 
 ---
 
-*P.S. - If the AI beats you, just remember: it's not personal, it's just code. Very, very competitive code.*
+_P.S. - If the AI beats you, just remember: it's not personal, it's just code. Very, very competitive code._
